@@ -4,7 +4,7 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends ffmpeg \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
-COPY tablo_bridge.py epg_gen.py /app/
+COPY tablo_bridge.py epg_gen.py dvbcc.py /app/
 ENV PORT=8050 \
     GUIDE_XML=/data/guide.xml \
     EPG_CONFIG=/data/channels.json \
