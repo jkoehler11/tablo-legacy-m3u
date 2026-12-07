@@ -1,0 +1,11 @@
+.git
+.github
+.gitignore
+data
+docs
+*.md
+.env
+.env.*
+__pycache__
+*.pyc
+!*.py

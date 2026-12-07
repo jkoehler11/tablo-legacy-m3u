@@ -58,6 +58,31 @@ cp channels.example.json data/channels.json   # set your stations
 docker compose up -d --build             # ffmpeg apt install makes this slow once
 ```
 
+### Prebuilt image
+
+Every push to `master` publishes the image to GitHub Container Registry, so you
+can skip the local build (`linux/amd64`):
+
+```sh
+docker pull ghcr.io/jkoehler11/tablo-legacy-m3u:latest
+```
+
+To run the published image instead of building, drop `build: .` from both
+services in `compose.yaml` and add:
+
+```yaml
+services:
+  tablo-bridge:
+    image: ghcr.io/jkoehler11/tablo-legacy-m3u:latest
+  tablo-epg:
+    image: ghcr.io/jkoehler11/tablo-legacy-m3u:latest
+```
+
+Tags: `latest` (default branch), `sha-<commit>` for every build, and `<version>`
+/ `<major>.<minor>` for `v*` tags. CI builds and smoke-tests every pull request
+(`scripts/smoke-test.sh`: every module in `/app` must import, and the bridge must
+boot and answer HTTP), so an image that cannot start never reaches the registry.
+
 Then point a client at it:
 
 - Playlist: `http://<PUBLIC_HOST>/playlist.m3u`

@@ -4,7 +4,11 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends ffmpeg \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
-COPY tablo_bridge.py epg_gen.py dvbcc.py /app/
+# Every module, not a hand-maintained list: a module left off such a list is an
+# ImportError inside the container's restart loop, which is how dvbcc.py shipped
+# broken. scripts/smoke-test.sh imports everything in /app and boots the bridge,
+# so that class of bug fails CI instead of a user's deploy.
+COPY *.py /app/
 ENV PORT=8050 \
     GUIDE_XML=/data/guide.xml \
     EPG_CONFIG=/data/channels.json \
